@@ -37,7 +37,7 @@ RUN echo 'export LD_LIBRARY_PATH=$G2O_LIB_PATH:$LD_LIBRARY_PATH' >> ~/.bashrc
 
 # --- Instalación de dependencias Python (separado para usar cache) ---
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --default-timeout=1200 --no-cache-dir -r requirements.txt
 
 # --- Copiar el resto del código fuente ---
 COPY . .

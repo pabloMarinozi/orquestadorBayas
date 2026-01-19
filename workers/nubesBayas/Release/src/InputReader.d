@@ -14,7 +14,8 @@ src/InputReader.o: ../src/InputReader.cc /app/include/InputReader.h \
  /usr/include/opencv4/opencv2/core/check.hpp \
  /usr/include/opencv4/opencv2/core/traits.hpp \
  /usr/include/opencv4/opencv2/core/saturate.hpp \
- /usr/include/opencv4/opencv2/core/fast_math.hpp /app/include/colormod.h \
+ /usr/include/opencv4/opencv2/core/fast_math.hpp \
+ /usr/include/opencv4/opencv2/core/matx.inl.hpp /app/include/colormod.h \
  /usr/include/opencv4/opencv2/calib3d.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
  /usr/include/opencv4/opencv2/core/mat.hpp \
@@ -31,7 +32,10 @@ src/InputReader.o: ../src/InputReader.cc /app/include/InputReader.h \
  /usr/include/opencv4/opencv2/flann/miniflann.hpp \
  /usr/include/opencv4/opencv2/flann/defines.h \
  /usr/include/opencv4/opencv2/flann/config.h \
- /usr/include/opencv4/opencv2/core/affine.hpp
+ /usr/include/opencv4/opencv2/core/affine.hpp \
+ /usr/include/opencv4/opencv2/core/utils/logger.hpp \
+ /usr/include/opencv4/opencv2/core/utils/logger.defines.hpp \
+ /usr/include/opencv4/opencv2/core/utils/logtag.hpp
 /app/include/InputReader.h:
 /usr/include/opencv4/opencv2/core/types.hpp:
 /usr/include/opencv4/opencv2/core/cvdef.h:
@@ -49,6 +53,7 @@ src/InputReader.o: ../src/InputReader.cc /app/include/InputReader.h \
 /usr/include/opencv4/opencv2/core/traits.hpp:
 /usr/include/opencv4/opencv2/core/saturate.hpp:
 /usr/include/opencv4/opencv2/core/fast_math.hpp:
+/usr/include/opencv4/opencv2/core/matx.inl.hpp:
 /app/include/colormod.h:
 /usr/include/opencv4/opencv2/calib3d.hpp:
 /usr/include/opencv4/opencv2/core.hpp:
@@ -67,3 +72,6 @@ src/InputReader.o: ../src/InputReader.cc /app/include/InputReader.h \
 /usr/include/opencv4/opencv2/flann/defines.h:
 /usr/include/opencv4/opencv2/flann/config.h:
 /usr/include/opencv4/opencv2/core/affine.hpp:
+/usr/include/opencv4/opencv2/core/utils/logger.hpp:
+/usr/include/opencv4/opencv2/core/utils/logger.defines.hpp:
+/usr/include/opencv4/opencv2/core/utils/logtag.hpp:

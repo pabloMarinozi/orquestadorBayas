@@ -24,6 +24,7 @@ async def nubes(request: nubesRequest):
         qr_threshold = request.qr_threshold
         qr_dist = request.qr_dist
         dists_list = request.dists_list
+        num_points = request.num_points
         cantidad_nubes = request.cantidad_nubes
         calib_path = os.path.join('/app/calib', request.calib_file)
         bundles_path = os.path.join(output_folder, 'bundles.csv')
@@ -74,7 +75,7 @@ async def nubes(request: nubesRequest):
         for i in range(cantidad_nubes):
             print(f"Generando nube de puntos {i+1}...")
             ply_file = os.path.join(output_folder, f'nube_{i}.ply')
-            csv_to_ply_with_sphere(path_minimo, ply_file, num_points=100)   # Lee reproyecciones.csv y genera nube de puntos en ply
+            csv_to_ply_with_sphere(path_minimo, ply_file, num_points=num_points)   # Lee reproyecciones.csv y genera nube de puntos en ply
         
         print("Listo!")
         

@@ -69,7 +69,14 @@ def generar_csv(datos, prefijo, salida_csv: str):
                 "esquina": i
             })
     df = pd.DataFrame(rows)
-    df = df.sort_values(by=['data', 'image_name', 'esquina'])
+    if df.empty:
+        print(f"[WARN] No se detectaron QR en {video_name}. CSV vacío no generado.")
+        return
+    
+    if not all(col in df.columns for col in ['data', 'image_name', 'esquina']):
+        print(f"[WARN] Faltan columnas esperadas en detecciones de {video_name}: {df.columns.tolist()}")
+        return
+
     df.to_csv(salida_csv, index=False)
 
 def generar_video_con_qr(video_path: str, datos: list, output_video_path: str, factor_lentitud: float = 0.5):

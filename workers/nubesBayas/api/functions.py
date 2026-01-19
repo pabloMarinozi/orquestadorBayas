@@ -57,12 +57,15 @@ def read_and_process_csv(csv_file_path):
         print(f"El archivo {csv_file_path} no existe.")
         return None
     df = pd.read_csv(csv_file_path)
+    print(f'df len {len(df)}')
+    df = df.replace("NULL", pd.NA)
     df = df[df['label'] == 'baya']
     #drop_column = 'Unnamed: 13'
     #df = df.drop(drop_column, axis=1)
 
     # Filtrando las filas con algún valor nulo
     df = df.dropna(subset=["error"])
+    print(f'df len postdropna {len(df)}')
     
     video_name = list(df['img_name'])[0]
     video_name = video_name.rsplit('_', 1)[0]
@@ -205,12 +208,35 @@ def generate_random_points_on_sphere(center, radius, num_points):
 
     return np.column_stack((x, y, z))
 
+def filtrar_bayas(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.drop(columns=['frame_id', 'img_name', 'x', 'y', 'r', 'xrep', 'yrep', 'error'])
+
+    dedup = (
+        df.groupby('track_id')
+        .agg(
+            label=('label', lambda s: s.mode().iat[0] if not s.mode().empty else s.iloc[0]),
+            X=('X', 'mean'),
+            Y=('Y', 'mean'),
+            Z=('Z', 'mean'),
+            R3D=('R3D', 'mean'),
+            n=('track_id', 'size')   # cuántas filas aportó cada track
+        )
+        .reset_index()
+    )
+
+    # redondeo
+    dedup[['X','Y','Z','R3D']] = dedup[['X','Y','Z','R3D']].round(6)
+
+    return dedup
 
 def csv_to_ply_with_sphere(csv_file, ply_file, num_points):    
     df = pd.read_csv(csv_file)
 
     # Filtrar solo las filas con label == 'baya'
     df_bayas = df[df['label'] == 'baya']
+
+    df_bayas = filtrar_bayas(df_bayas)
+    print(f"Hay {len(df_bayas)} bayas.") 
     
     if not {'X', 'Y', 'Z', 'R3D'}.issubset(df.columns):
         raise ValueError("El CSV debe contener las columnas 'X', 'Y', 'Z', 'R3D', y 'label'")

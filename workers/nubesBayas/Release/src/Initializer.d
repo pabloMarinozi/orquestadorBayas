@@ -15,6 +15,7 @@ src/Initializer.o: ../src/Initializer.cc /app/include/Initializer.h \
  /usr/include/opencv4/opencv2/core/traits.hpp \
  /usr/include/opencv4/opencv2/core/saturate.hpp \
  /usr/include/opencv4/opencv2/core/fast_math.hpp \
+ /usr/include/opencv4/opencv2/core/matx.inl.hpp \
  /usr/include/opencv4/opencv2/core/types.hpp \
  /usr/include/opencv4/opencv2/core/bufferpool.hpp \
  /usr/include/opencv4/opencv2/core/mat.inl.hpp /app/include/colormod.h \
@@ -43,6 +44,7 @@ src/Initializer.o: ../src/Initializer.cc /app/include/Initializer.h \
 /usr/include/opencv4/opencv2/core/traits.hpp:
 /usr/include/opencv4/opencv2/core/saturate.hpp:
 /usr/include/opencv4/opencv2/core/fast_math.hpp:
+/usr/include/opencv4/opencv2/core/matx.inl.hpp:
 /usr/include/opencv4/opencv2/core/types.hpp:
 /usr/include/opencv4/opencv2/core/bufferpool.hpp:
 /usr/include/opencv4/opencv2/core/mat.inl.hpp:

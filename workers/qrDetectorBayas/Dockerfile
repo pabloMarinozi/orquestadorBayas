@@ -1,4 +1,4 @@
-FROM python:3.10
+FROM python:3.10-bullseye
 
 #No mostrar por consola si hay nuevas actualizaciones
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 
